@@ -1,0 +1,268 @@
+﻿
+@media (max-width: 1500px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+
+  .event-row {
+    border: 1px solid var(--line);
+    padding: 10px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .app {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding: 20px 16px;
+  }
+
+  .summary-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-card,
+  .details-card {
+    min-height: auto;
+  }
+
+  .map-wrap {
+    height: clamp(340px, 52vw, 500px);
+    min-height: 340px;
+    flex: none;
+  }
+
+  .details-events {
+    flex: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-toggle {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(20, 32, 51, .22);
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: block;
+    pointer-events: none;
+    background: rgba(8, 35, 69, .38);
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+
+  body.sidebar-open .sidebar-overlay {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 70;
+    width: min(86vw, 330px);
+    overflow-y: auto;
+    border-right: 0;
+    border-bottom: 0;
+    gap: 18px;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    box-shadow: 18px 0 40px rgba(8, 35, 69, .24);
+  }
+
+  body.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  body.sidebar-open .menu-toggle {
+    left: calc(min(86vw, 330px) + 12px);
+  }
+
+  .filter-section {
+    display: grid;
+    gap: 14px;
+  }
+
+  .type-list {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-strip,
+  .charts-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    min-width: 0;
+  }
+
+  .chart-wide,
+  #timeChartPanel,
+  #primaryChartPanel {
+    grid-column: 1 / -1;
+  }
+
+  .chart-header {
+    flex-direction: column;
+  }
+
+  .metric-buttons {
+    justify-content: flex-start;
+  }
+
+  .main {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .map-card,
+  .details-card,
+  .charts-section,
+  .chart-panel {
+    min-width: 0;
+  }
+
+  #worldMap,
+  .chart-svg {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  .main {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .page-header h1 {
+    font-size: 21px;
+  }
+
+  .header-years {
+    white-space: normal;
+  }
+
+  .type-list,
+  .summary-strip,
+  .charts-grid,
+  .details-grid,
+  .year-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .summary-item > i {
+    width: 32px;
+    height: 32px;
+  }
+
+  .map-card,
+  .details-card,
+  .charts-section,
+  .chart-panel,
+  .event-card {
+    padding: 12px;
+  }
+
+  .map-wrap {
+    height: 300px;
+    min-height: 300px;
+  }
+
+  .legend-card {
+    width: 120px;
+    font-size: 10px;
+  }
+
+  .timeline-control {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px;
+  }
+
+  .play-button {
+    width: 40px;
+    height: 36px;
+  }
+
+  .metric-buttons {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .metric-button {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+    padding: 0 8px;
+  }
+
+  #timeChart {
+    height: 250px;
+  }
+
+  .chart-svg {
+    height: 240px;
+  }
+
+  .chart-tall {
+    height: 340px;
+  }
+
+  .details-box:nth-child(n + 5) {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .details-box:nth-child(n + 5) strong {
+    text-align: left;
+  }
+
+  .rank-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .rank-value {
+    text-align: left;
+  }
+}

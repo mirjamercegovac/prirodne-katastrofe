@@ -1,0 +1,148 @@
+﻿
+.filter-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: #c7d7ec;
+}
+
+select,
+input {
+  width: 100%;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(255, 255, 255, .08);
+  padding: 0 10px;
+  color: inherit;
+  font: inherit;
+  border-radius: 7px;
+  outline: none;
+}
+
+select:focus,
+input:focus {
+  border-color: #75b8ff;
+  box-shadow: 0 0 0 3px rgba(117, 184, 255, .16);
+}
+
+select option {
+  color: var(--text);
+}
+
+#countrySearch {
+  margin-bottom: 8px;
+}
+
+.type-list {
+  display: grid;
+  gap: 6px;
+}
+
+.type-option {
+  width: 100%;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: transparent;
+  color: #dce8f7;
+  padding: 0 10px;
+  font-weight: 600;
+  text-align: left;
+  border-radius: 8px;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.type-option:hover,
+.type-option.active {
+  border-color: rgba(117, 184, 255, .5);
+  background: rgba(39, 111, 189, .75);
+  color: #fff;
+}
+
+.type-option:hover {
+  transform: translateY(-1px);
+}
+
+.type-option i {
+  width: 17px;
+  text-align: center;
+}
+
+.flood-icon { color: #1f77b4; }
+.storm-icon { color: #9467bd; }
+.earthquake-icon { color: #ff7f0e; }
+.drought-icon { color: #facc15; }
+.temp-icon { color: #d62728; }
+.wildfire-icon { color: #2ca02c; }
+.volcano-icon { color: #7f7f7f; }
+
+.autocomplete {
+  position: relative;
+}
+
+.suggestions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38px;
+  z-index: 30;
+  display: none;
+  max-height: 190px;
+  overflow-y: auto;
+  border: 1px solid #cfd9e8;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.suggestion-item {
+  padding: 9px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.suggestion-item:hover,
+.suggestion-item.active {
+  background: #eaf3ff;
+}
+
+.year-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+button {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+button:hover {
+  background: var(--accent-dark);
+  box-shadow: 0 8px 18px rgba(39, 111, 189, .22);
+}
+
+.source {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  color: #9fb5d3;
+  font-size: 12px;
+  line-height: 1.55;
+}
+

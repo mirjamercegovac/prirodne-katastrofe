@@ -1,0 +1,135 @@
+﻿
+.app {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  min-height: 100vh;
+  min-width: 0;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, var(--navy), #092744 72%, #071d33);
+  border-right: 1px solid rgba(255, 255, 255, .08);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #dce8f7;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.brand-subtitle {
+  color: #9fb5d3;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+
+/* Main content layout */
+.main {
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.page-header,
+.summary-strip,
+.map-card,
+.details-card,
+.event-card,
+.charts-section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.page-header {
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+  background: linear-gradient(135deg, var(--navy), var(--navy-2));
+  color: #fff;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 0;
+}
+
+.page-header p {
+  margin: 8px 0 0;
+  color: #b8cbe4;
+}
+
+.header-years {
+  font-weight: 700;
+  white-space: nowrap;
+  color: #eaf2ff;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  padding: 7px 12px;
+}
+
+
+/* Map/detail workspace layout */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(560px, 1fr) 380px;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.map-card {
+  min-height: 560px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.card-header h2,
+.details-card h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.card-header p,
+.details-card p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vizualizacija prirodnih katastrofa u svijetu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/filters.css">
+  <link rel="stylesheet" href="css/panels.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://unpkg.com/topojson-client@3"></script>
+</head>
+<body>
+  <button id="menuToggle" type="button" class="menu-toggle" aria-label="Otvori filtere" aria-expanded="false">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div>
+          <div class="brand-title">Prirodne katastrofe</div>
+          <div class="brand-subtitle">EM-DAT, 1970.-2025.</div>
+        </div>
+      </div>
+
+      <section class="filter-section">
+
+        <div class="filter-group">
+          <label>Vrsta katastrofe</label>
+          <div id="disasterTypeList" class="type-list" aria-label="Vrsta katastrofe">
+            <button type="button" class="type-option active" data-type="all">Sve katastrofe</button>
+            <button type="button" class="type-option" data-type="Flood"><i class="fa-solid fa-droplet flood-icon"></i> Poplave</button>
+            <button type="button" class="type-option" data-type="Storm"><i class="fa-solid fa-bolt storm-icon"></i> Oluje</button>
+            <button type="button" class="type-option" data-type="Earthquake"><i class="fa-solid fa-wave-square earthquake-icon"></i> Potresi</button>
+            <button type="button" class="type-option" data-type="Drought"><i class="fa-solid fa-sun drought-icon"></i> Suše</button>
+            <button type="button" class="type-option" data-type="Extreme temperature"><i class="fa-solid fa-temperature-high temp-icon"></i> Ekstremne temperature</button>
+            <button type="button" class="type-option" data-type="Wildfire"><i class="fa-solid fa-fire wildfire-icon"></i> Požari</button>
+            <button type="button" class="type-option" data-type="Volcanic activity"><i class="fa-solid fa-mountain volcano-icon"></i> Vulkanske aktivnosti</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="region">Regija</label>
+          <select id="region">
+            <option value="all">Sve regije</option>
+            <option value="Africa">Afrika</option>
+            <option value="Americas">Amerike</option>
+            <option value="Asia">Azija</option>
+            <option value="Europe">Europa</option>
+            <option value="Oceania">Oceanija</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="country">Država</label>
+          <div class="autocomplete">
+            <input id="countrySearch" type="text" placeholder="Pretraži državu..." autocomplete="off">
+            <div id="countrySuggestions" class="suggestions"></div>
+          </div>
+          <select id="country">
+            <option value="all">Sve države</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Raspon godina</label>
+          <div class="year-inputs">
+            <input id="yearFrom" type="number" min="1970" max="2025" value="1970">
+            <input id="yearTo" type="number" min="1970" max="2025" value="2025">
+          </div>
+        </div>
+
+        <button id="resetFilters" type="button">
+          Poništi filtere
+        </button>
+      </section>
+
+      <section class="source">
+        <strong>Izvor podataka</strong><br>
+        EM-DAT, CRED / UCLouvain<br><br>
+        <strong>TopoJSON karta</strong><br>
+        World Atlas / countries-110m.json
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <h1>Vizualizacija prirodnih katastrofa u svijetu</h1>
+          <p>Interaktivni prikaz prirodnih katastrofa prema državi, regiji, vrsti katastrofe i vremenskom razdoblju.</p>
+        </div>
+        <div class="header-years">1970.-2025.</div>
+      </header>
+
+      <section class="summary-strip" id="summaryStrip">
+        <div class="summary-item">
+          <i class="fa-solid fa-globe"></i>
+          <span>Prikaz</span>
+          <strong><span id="summaryScope">Cijeli svijet</span></strong>
+        </div>
+        <div class="summary-item">
+          <i class="fa-regular fa-calendar"></i>
+          <span>Godine</span>
+          <strong><span id="summaryYears">1970.-2025.</span></strong>
+        </div>
+        <div class="summary-item">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Broj zapisa</span>
+          <strong><span id="summaryEvents">-</span></strong>
+        </div>
+        <div class="summary-item">
+          <i class="fa-solid fa-people-group"></i>
+          <span>Pogođeno ljudi</span>
+          <strong><span id="summaryAffected">-</span></strong>
+        </div>
+        <div class="summary-item">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <span>Smrtni slučajevi</span>
+          <strong><span id="summaryDeaths">-</span></strong>
+        </div>
+        <div class="summary-item">
+          <i class="fa-solid fa-sack-dollar"></i>
+          <span>Šteta, 000 US$</span>
+          <strong><span id="summaryDamage">-</span></strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="map-card">
+          <div class="card-header">
+            <div>
+              <h2 id="mapTitle">Karta svijeta</h2>
+              <p id="mapSubtitle">Države su obojene prema broju zabilježenih katastrofa.</p>
+            </div>
+          </div>
+
+          <div class="map-wrap">
+            <svg id="worldMap" aria-label="Karta svijeta"></svg>
+            <div id="mapMessage" class="map-message"></div>
+            <div id="tooltip" class="tooltip"></div>
+            <div class="legend-card">
+              <h3 id="legendTitle">Legenda</h3>
+              <div class="legend" id="legend"></div>
+            </div>
+          </div>
+
+          <div class="timeline-control">
+            <button id="playYears" type="button" class="play-button" aria-label="Pokreni animaciju">
+              <i class="fa-solid fa-play"></i>
+            </button>
+            <div class="timeline-main">
+              <input id="yearSlider" type="range" min="1970" max="2025" value="1970">
+              <div class="timeline-labels">
+                <span id="timelineStart">1970</span>
+                <strong id="currentYearLabel">1970</strong>
+                <span id="timelineEnd">2025</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="details-card">
+          <h2 id="detailsTitle">Globalni pregled</h2>
+          <p id="detailsIntro">
+            Detaljni prikaz podataka za cijeli svijet.
+          </p>
+
+          <div class="details-grid">
+            <div class="details-box">
+              <span id="detailLabelOne">Broj katastrofa</span>
+              <strong id="detailValueOne">-</strong>
+            </div>
+            <div class="details-box">
+              <span id="detailLabelTwo">Smrtni slučajevi</span>
+              <strong id="detailValueTwo">-</strong>
+            </div>
+            <div class="details-box">
+              <span id="detailLabelThree">Pogođeno ljudi</span>
+              <strong id="detailValueThree">-</strong>
+            </div>
+            <div class="details-box">
+              <span id="detailLabelFour">Ukupna šteta</span>
+              <strong id="detailValueFour">-</strong>
+            </div>
+            <div class="details-box">
+              <span id="detailLabelFive">Najčešća vrsta</span>
+              <strong id="detailValueFive">-</strong>
+            </div>
+            <div class="details-box">
+              <span id="detailLabelSix">Zadnji događaj</span>
+              <strong id="detailValueSix">-</strong>
+            </div>
+            <div class="details-box">
+              <span id="detailLabelSeven">Godina s najviše događaja</span>
+              <strong id="detailValueSeven">-</strong>
+            </div>
+            <div class="details-box">
+              <span id="detailLabelEight">Najpogođenije područje</span>
+              <strong id="detailValueEight">-</strong>
+            </div>
+          </div>
+
+          <div class="details-events">
+            <h3 id="eventListTitle">Primjeri događaja</h3>
+            <div id="eventList" class="event-list"></div>
+          </div>
+        </aside>
+
+      </section>
+
+      <section class="charts-section">
+        <div class="section-header">
+          <div>
+            <h2>Analitički grafovi</h2>
+            <p>Grafovi se ažuriraju prema odabranoj državi, regiji, vrsti katastrofe i godinama.</p>
+          </div>
+        </div>
+
+        <div id="noChartsMessage" class="charts-message" hidden></div>
+
+        <div class="charts-grid">
+          <article id="timeChartPanel" class="chart-panel chart-wide">
+            <div class="chart-header">
+              <div class="trend-title-block">
+                <h3 id="trendChartTitle">Trend kroz godine</h3>
+                <span id="trendMetricLabel">Broj katastrofa</span>
+              </div>
+              <div class="trend-controls">
+                <span>Prikaži po:</span>
+                <div class="metric-buttons" id="trendMetricButtons" aria-label="Odaberi metriku linijskog grafa">
+                  <button type="button" class="metric-button active" data-metric="count">Broj događaja</button>
+                  <button type="button" class="metric-button" data-metric="affected">Pogođeni ljudi</button>
+                  <button type="button" class="metric-button" data-metric="deaths">Smrtni slučajevi</button>
+                  <button type="button" class="metric-button" data-metric="damage">Šteta (USD)</button>
+                </div>
+              </div>
+            </div>
+            <svg id="timeChart" class="chart-svg" aria-label="Trend kroz godine"></svg>
+          </article>
+
+          <article id="primaryChartPanel" class="chart-panel chart-wide">
+            <div class="chart-header">
+              <h3 id="primaryChartTitle">Broj zabilježenih katastrofa prema vrsti</h3>
+              <span id="primaryChartHint">Stupčasti graf</span>
+            </div>
+            <svg id="primaryChart" class="chart-svg chart-tall" aria-label="Glavni usporedni graf"></svg>
+          </article>
+
+          <article id="secondaryChartPanel" class="chart-panel">
+            <div class="chart-header">
+              <h3 id="secondaryChartTitle">Glavne skupine katastrofa</h3>
+              <span id="secondaryChartHint">Udio u odabiru</span>
+            </div>
+            <svg id="secondaryChart" class="chart-svg" aria-label="Sekundarni usporedni graf"></svg>
+          </article>
+
+          <article id="tertiaryChartPanel" class="chart-panel">
+            <div class="chart-header">
+              <h3 id="tertiaryChartTitle">Top područja po broju događaja</h3>
+            </div>
+            <svg id="tertiaryChart" class="chart-svg" aria-label="Treći usporedni graf"></svg>
+          </article>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    if (!window.d3) {
+      document.addEventListener("DOMContentLoaded", function() {
+        var message = document.getElementById("mapMessage");
+        if (message) {
+          message.style.display = "grid";
+          message.textContent = "D3.js biblioteka nije učitana.";
+        }
+      });
+    }
+  </script>
+  <script src="js/data.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
